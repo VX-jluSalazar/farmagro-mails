@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Farmagro - ¿Qué cultivas?</title>
+</head>
+
+<body style="margin:0; padding:0; background:#f2f5f0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <center style="width:100%; background:#f2f5f0;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+      style="width:100%; border-collapse:collapse; background:#f2f5f0;">
+      <tr>
+        <td align="center" style="padding:0;">
+          <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"
+            style="width:600px; max-width:600px; border-collapse:collapse; background:#ffffff;">
+            <tr>
+              <td style="padding:0;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                  style="width:100%; background:#082914; border-collapse:collapse;">
+                  <tr>
+                    <td align="left" valign="middle" style="padding:20px 40px;">
+                      <a href="{{ params.data.shop_url }}" target="_blank" style="text-decoration:none;">
+                        <img
+                          src="https://img.mailinblue.com/11180356/images/content_library/original/6a0b822793f707e033819f9e.png"
+                          width="136" alt="Farmagro"
+                          style="display:block; width:136px; max-width:136px; height:auto; border:0;">
+                      </a>
+                    </td>
+                    <td align="right" valign="middle"
+                      style="padding:20px 40px 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:16px; color:#7f987f;">
+                      El compadre del agro
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                background="https://img.mailinblue.com/11180356/images/content_library/original/6a0b81dc244270bfa7fa6466.png"
+                bgcolor="#1f3520" width="600" height="260" valign="top"
+                style="background-image:url('https://img.mailinblue.com/11180356/images/content_library/original/6a0b81dc244270bfa7fa6466.png'); background-repeat:no-repeat; background-position:center top; background-size:cover; padding:0;">
+                <!--[if gte mso 9]>
+                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:260px;">
+                  <v:fill type="frame" src="https://img.mailinblue.com/11180356/images/content_library/original/6a0b81dc244270bfa7fa6466.png" color="#1f3520" />
+                  <v:textbox inset="0,0,0,0">
+                <![endif]-->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                  style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:130px 40px 0; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
+                      <table role="presentation" cellspacing="0" cellpadding="0" border="0"
+                        style="border-collapse:collapse;">
+                        <tr>
+                          <td width="26" valign="middle" style="padding:0;">
+                            <div style="height:1px; line-height:1px; background:#b4ceb9; font-size:1px;">&nbsp;</div>
+                          </td>
+                          <td valign="middle"
+                            style="padding:0 0 0 8px; font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:16px; color:#b5c2b4;">
+                            Cat&aacute;logo &middot; 5 sectores
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 40px; font-family:Arial, Helvetica, sans-serif;">
+                      <h1
+                        style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:34px; line-height:38px; font-weight:700; color:#ffffff; letter-spacing:0;">
+                        &iquest;Qu&eacute; <span style="color:#7fc686;">cultivas?</span>
+                      </h1>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding:8px 40px 20px; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:42px; color:#d1dbd0;">
+                      Navega el cat&aacute;logo como a ti te sirve.
+                    </td>
+                  </tr>
+                </table>
+                <!--[if gte mso 9]>
+                  </v:textbox>
+                </v:rect>
+                <![endif]-->
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                style="padding:20px 40px; background:#f2f5f0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#5a6658;">
+                Hola, <strong style="font-weight:700;">{{ contact.FIRSTNAME }}</strong> &mdash; en Farmagro puedes
+                explorar el cat&aacute;logo de dos maneras: <strong style="font-weight:700;">por cultivo</strong> (si
+                sabes lo que cultivas) o <strong style="font-weight:700;">por sector</strong> (si buscas un tipo de
+                producto). Aqu&iacute; tienes un mapa r&aacute;pido.
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                style="padding:16px 24px 14px; background:#f2f5f0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; font-weight:700; color:#95a196;">
+                Los {{ params.data.main_categories|length }} sectores del portafolio Farmagro
+              </td>
+            </tr>
+
+            {% for category in params.main_categories %}
+            <tr>
+              <td style="padding:0 24px 18px; background:#f2f5f0;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                  style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:0;">
+                      <div style="background:#e2e4e1; border:1px solid #c6ccc6; border-radius:16px; overflow:hidden;">
+                        <a href="{{ category.category_url }}" target="_blank" style="text-decoration:none;">
+                          <img src="{{ category.image_url }}" width="550" height="170" alt="{{ category.name }}"
+                            style="display:block; width:100%; height:auto; border:0;">
+                        </a>
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                          style="width:100%; border-collapse:collapse;">
+
+                          <tr>
+                            <td style="padding:22px 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:2px; font-weight:700; color:#1f5f35;">
+                              {{ category.name }}
+                            </td>
+                          </tr>
+                          <tr>
+                            <td
+                              style="padding:16px 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:28px; color:#3f6347;">
+                              {{ category.description }}
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td style="padding:18px 20px 18px;">
+                              <a href="{{ category.category_url }}" target="_blank"
+                                style="display:inline-block; background:#2f8a4f; border-radius:24px; padding:10px 24px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1; font-weight:700; color:#ffffff; text-decoration:none;">
+                                Ver {{ category.name }} &rarr;
+                              </a>
+                            </td>
+                          </tr>
+
+                        </table>
+
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {% endfor %}
+
+            <tr>
+              <td style="padding:0 24px 20px; background:#f2f5f0;">
+                <div
+                  style="border-radius:16px; background:#07391f; padding:34px 24px 32px; text-align:center; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
+                  <div
+                    style="display:inline-block; background:#1b5d36; border-radius:12px; padding:5px 20px; font-size:12px; line-height:16px; color:#94c09e;">
+                    Recuerda</div>
+                  <p style="margin:20px 0 0; font-size:24px; line-height:1; font-weight:700; color:#f2f6f2;">Tienes
+                    <span style="color: #f6b44a;">10% off + env&iacute;o gratis</span><br>en tu primera compra.</p>
+                  <p style="margin:20px 0; font-size:18px; line-height:1; color:#95b39c;">C&oacute;digo <strong
+                      style="font-weight:700; color:#f6b44a;">BIENVENIDO10</strong> &middot; V&aacute;lido 7 d&iacute;as
+                  </p>
+                  <a href="{{ params.data.shop_url }}" target="_blank"
+                    style="display:inline-block; margin-top:22px; background:#3f8b56; border-radius:26px; padding:16px 38px; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:1; font-weight:700; color:#ffffff; text-decoration:none;">
+                    Ver cat&aacute;logo completo &rarr;</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:12px 24px 32px; background:#f2f5f0;">
+                <div style="border-radius:12px; background:#dde6e0; padding:20px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                    style="width:100%; border-collapse:collapse;">
+                    <tr>
+                      <td valign="middle" style="padding:0 12px 0 0; font-family:Arial, Helvetica, sans-serif;">
+                        <p style="margin:0; font-size:20px; line-height:1; font-weight:700; color:#2f3b2f;">
+                          &iquest;No sabes qu&eacute; necesitas?</p>
+                        <p style="margin:8px 0; font-size:16px; line-height:1.2; color:#667366;">Un ingeniero
+                          agr&oacute;nomo te gu&iacute;a por WhatsApp. Sin costo, sin compromiso.</p>
+                      </td>
+                      <td width="190" align="right" valign="middle" style="padding:0;">
+                        <a href="{{ params.data.contact_url }}" target="_blank"
+                          style="display:inline-block; background:#24c85e; border-radius:24px; padding:16px 10px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1; font-weight:700; color:#ffffff; text-decoration:none;">
+                          <img
+                            src="https://img.mailinblue.com/11180356/images/content_library/original/6a0b85ba244270bfa7fa64de.png"
+                            width="16" alt="WhatsApp"
+                            style="display:inline-block; vertical-align:middle; width:16px; height:auto; border:0;">
+                          Consultar gratis
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:0;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                  style="width:100%; background:#082914; border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:40px 40px 26px;">
+                      <a href="{{ params.data.shop_url }}" target="_blank" style="text-decoration:none;">
+                        <img
+                          src="https://img.mailinblue.com/11180356/images/content_library/original/6a0b822793f707e033819f9e.png"
+                          width="136" alt="Farmagro"
+                          style="display:block; width:136px; max-width:136px; height:auto; border:0;">
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding:0 40px 28px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:22px; color:#7f987f;">
+                      Farmagro S.A. &middot; RUC 0991054103001<br>
+                      Cdla. Los Vergeles, Calle 23A, Guayaquil, Ecuador<br>
+                      <a href="mailto:info@farmagro.com"
+                        style="color:#77c18c; text-decoration:none;">info@farmagro.com</a>
+                      <span style="color:#3d6045;"> &middot; </span>
+                      <a href="{{ params.data.contact_url }}" target="_blank"
+                        style="color:#77c18c; text-decoration:none;">0959212641</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:0 40px;">
+                      <div style="height:1px; line-height:1px; background:#21472d; font-size:1px;">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:22px 40px 40px;">
+                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                        style="width:100%; border-collapse:collapse;">
+                        <tr>
+                          <td align="left" valign="middle"
+                            style="font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#6f856f;">
+                            <a href="{{ params.data.shop_url }}" target="_blank"
+                              style="color:#6f856f; text-decoration:none;">Ver en navegador</a>
+                            <span style="color:#2f5437;"> &nbsp;&middot;&nbsp; </span>
+                            <a href="{{ unsubscribe }}" target="_blank"
+                              style="color:#6f856f; text-decoration:none;">Desuscribirse</a>
+                            <span style="color:#2f5437;"> &nbsp;&middot;&nbsp; </span>
+                            <a href="{{ params.data.shop_url }}/content/2-politica-de-privacidad" target="_blank"
+                              style="color:#6f856f; text-decoration:none;">Politica de datos</a>
+                          </td>
+                          <td align="right" valign="middle"
+                            style="font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:16px; color:#7f987f;">
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="right"
+                              style="border-collapse:collapse;">
+                              <tr>
+                                <td style="padding-left:8px;">
+                                  <a href="{{ params.data.shop_url }}" target="_blank"
+                                    style="display:block; text-decoration:none;">
+                                    <div
+                                      style="width:28px; height:28px; border-radius:6px; background:#1d4729; color:#8ba48d; font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:28px; text-align:center;">
+                                      fb</div>
+                                  </a>
+                                </td>
+                                <td style="padding-left:8px;">
+                                  <a href="{{ params.data.shop_url }}" target="_blank"
+                                    style="display:block; text-decoration:none;">
+                                    <div
+                                      style="width:28px; height:28px; border-radius:6px; background:#1d4729; color:#8ba48d; font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:28px; text-align:center;">
+                                      ig</div>
+                                  </a>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+</html>

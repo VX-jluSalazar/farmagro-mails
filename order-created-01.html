@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Pedido confirmado - Farmagro</title>
+</head>
+<body style="margin:0; padding:0; background:#f2f5f0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <center style="width:100%; background:#f2f5f0;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse; width:100%; background:#f2f5f0;">
+      <tr><td align="center" style="padding:0;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse; width:600px; max-width:600px; background:#ffffff;">
+          <tr><td>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#082914; border-collapse:collapse;">
+              <tr>
+                <td style="padding:20px 32px;"><a href="{{ params.data.shop_url }}" target="_blank"><img src="https://img.mailinblue.com/11180356/images/content_library/original/6a0b822793f707e033819f9e.png" width="136" alt="Farmagro" style="display:block; border:0; width:136px; height:auto;"></a></td>
+                <td align="right" style="padding:20px 32px 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:16px; color:#7f987f;">El compadre del agro</td>
+              </tr>
+            </table>
+          </td></tr>
+
+          <tr>
+            <td background="https://img.mailinblue.com/11180356/images/content_library/original/6a0b81dc56e5e0af9aec5fd5.png" width="600" height="260" valign="top" style="background:#173621 url('https://img.mailinblue.com/11180356/images/content_library/original/6a0b81dc56e5e0af9aec5fd5.png') no-repeat center top / 600px 260px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+                <tr><td style="padding:108px 40px 0; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="28"><div style="height:1px; line-height:1px; background:#99c8a4; font-size:1px;">&nbsp;</div></td><td style="padding-left:8px; font-size:11px; line-height:16px; color:#b9cab8;">Pedido confirmado</td></tr></table>
+                </td></tr>
+                <tr><td style="padding:10px 40px 0; font-family:Arial, Helvetica, sans-serif; font-size:50px; line-height:52px; color:#ffffff; font-weight:700;">¡Gracias, {{ params.data.customer_firstname }}!<br>Tu pedido <span style="color:#7dc486;">está listo.</span></td></tr>
+                <tr><td style="padding:12px 40px 0; font-family:Arial, Helvetica, sans-serif; font-size:32px; line-height:36px; color:#d4dfd3;">Lo estamos procesando. Te notificamos cuando salga a despacho.</td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr><td style="padding:28px 24px 0; background:#f2f5f0;">
+            <div style="background:#dfe8e1; border:1px solid #a7c5b1; border-radius:12px; padding:18px 22px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#91a091;">Número de pedido</td>
+                  <td align="right" style="font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#91a091;">Fecha</td>
+                </tr>
+                <tr>
+                  <td style="font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#2c6a45; font-weight:700;">#{{ params.data.order_reference }}</td>
+                  <td align="right" style="font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#3c4b3d; font-weight:700;">{{ params.data.order_id }}</td>
+                </tr>
+              </table>
+            </div>
+          </td></tr>
+
+          <tr><td style="padding:22px 24px 0; background:#f2f5f0;">
+            {% for product in params.data.products %}
+            <div style="background:#f8faf7; border:1px solid #d7ddd6; border-radius:12px; padding:16px; margin-bottom:10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td width="56" valign="top"><img src="{{ product.image_url }}" width="56" alt="{{ product.name }}" style="display:block; width:56px; height:56px; border:1px solid #aed3ba; border-radius:8px;"></td>
+                  <td valign="top" style="padding:0 12px; font-family:Arial, Helvetica, sans-serif;">
+                    <div style="font-size:11px; line-height:16px; color:#2f7a4e;">{{ product.category_name }}</div>
+                    <div style="font-size:28px; line-height:32px; color:#2c3a2c; font-weight:700;">{{ product.name }}</div>
+                    <div style="font-size:14px; line-height:20px; color:#9aa49a;">Cant: {{ product.quantity }}</div>
+                  </td>
+                  <td align="right" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:34px; line-height:36px; color:#c96b00; font-weight:700;">{{ params.data.currency }} {{ product.total_price }}</td>
+                </tr>
+              </table>
+            </div>
+            {% endfor %}
+          </td></tr>
+
+          <tr><td style="padding:6px 24px 0; background:#f2f5f0;">
+            <div style="background:#f8faf7; border:1px solid #d7ddd6; border-radius:12px; padding:0 16px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse; font-family:Arial, Helvetica, sans-serif;">
+                <tr><td style="padding:14px 0; font-size:14px; color:#8a9788;">Subtotal</td><td align="right" style="padding:14px 0; font-size:14px; color:#4a5648;">{{ params.data.currency }} {{ params.data.total_products }}</td></tr>
+                <tr><td style="padding:14px 0; border-top:1px solid #e5e9e4; font-size:14px; color:#8a9788;">Envío</td><td align="right" style="padding:14px 0; border-top:1px solid #e5e9e4; font-size:14px; color:#3f8b56;">{{ params.data.currency }} {{ params.data.total_shipping }}</td></tr>
+                <tr><td style="padding:16px 0; border-top:1px solid #e5e9e4; font-size:31px; line-height:34px; color:#2d382d; font-weight:700;">Total pagado</td><td align="right" style="padding:16px 0; border-top:1px solid #e5e9e4; font-size:38px; line-height:38px; color:#c96b00; font-weight:700;">{{ params.data.currency }} {{ params.data.total_paid }}</td></tr>
+              </table>
+            </div>
+          </td></tr>
+
+          <tr><td style="padding:24px 24px 0; background:#f2f5f0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+              <td width="49%" valign="top" style="padding:0;">
+                <div style="background:#edf1eb; border:1px solid #d2d9d2; border-radius:12px; padding:16px; font-family:Arial, Helvetica, sans-serif;">
+                  <div style="font-size:12px; color:#8e9a8d; font-weight:700;">Dirección de entrega</div>
+                  <div style="padding-top:8px; font-size:15px; line-height:24px; color:#2f3b2f;"><strong>{{ params.data.shipping_address.firstname }} {{ params.data.shipping_address.lastname }}</strong><br>{{ params.data.shipping_address.address1 }} {{ params.data.shipping_address.address2 }}<br>{{ params.data.shipping_address.city }}, {{ params.data.shipping_address.state }}<br>{{ params.data.shipping_address.country }}</div>
+                </div>
+              </td>
+              <td width="2%">&nbsp;</td>
+              <td width="49%" valign="top" style="padding:0;">
+                <div style="background:#edf1eb; border:1px solid #d2d9d2; border-radius:12px; padding:16px; font-family:Arial, Helvetica, sans-serif;">
+                  <div style="font-size:12px; color:#8e9a8d; font-weight:700;">Método de pago</div>
+                  <div style="padding-top:8px; font-size:26px; line-height:28px; color:#2f3b2f; font-weight:700;">● Pago confirmado</div>
+                  <div style="padding-top:6px; font-size:15px; line-height:24px; color:#586558;">{{ params.data.payment_method }}</div>
+                </div>
+              </td>
+            </tr></table>
+          </td></tr>
+
+          <tr><td style="padding:24px; background:#f2f5f0;">
+            <div style="background:#f6ecdf; border:1px solid #efc48e; border-left:3px solid #ce7300; border-radius:12px; padding:18px 18px 16px; font-family:Arial, Helvetica, sans-serif;">
+              <div style="font-size:18px; line-height:24px; font-weight:700; color:#9d4f00;">Si pagaste por transferencia bancaria</div>
+              <div style="padding-top:8px; font-size:15px; line-height:24px; color:#9a5d1c;">Envía tu comprobante al WhatsApp para activar el pedido más rápido.</div>
+              <a href="{{ params.data.contact_url }}" target="_blank" style="display:inline-block; margin-top:14px; background:#25c760; border-radius:22px; padding:11px 20px; font-size:15px; line-height:18px; font-weight:700; color:#ffffff; text-decoration:none;">Enviar comprobante por WhatsApp</a>
+            </div>
+          </td></tr>
+
+          <tr><td style="height:8px; background:#e5eae4; font-size:1px; line-height:1px;">&nbsp;</td></tr>
+
+          <tr><td style="padding:24px; background:#f2f5f0; font-family:Arial, Helvetica, sans-serif;">
+            <div style="font-size:22px; line-height:28px; color:#9ba69a; font-weight:700; margin-bottom:14px;">¿Qué sigue ahora?</div>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+              <tr><td width="36" valign="top"><div style="width:32px; height:32px; border-radius:16px; background:#3f8b56; color:#ffffff; font-size:14px; line-height:32px; text-align:center; font-weight:700;">1</div></td><td style="font-size:30px; line-height:38px; color:#2f3b2f; font-weight:700;">Procesamos tu pedido<br><span style="font-size:15px; line-height:24px; color:#92a092; font-weight:400;">Nuestro equipo verifica stock y prepara tu despacho.</span></td></tr>
+              <tr><td colspan="2" style="height:14px;">&nbsp;</td></tr>
+              <tr><td width="36" valign="top"><div style="width:32px; height:32px; border-radius:16px; border:1px solid #a3d2b1; color:#3f8b56; font-size:14px; line-height:32px; text-align:center; font-weight:700;">2</div></td><td style="font-size:30px; line-height:38px; color:#2f3b2f; font-weight:700;">Te notificamos el despacho<br><span style="font-size:15px; line-height:24px; color:#92a092; font-weight:400;">Recibirás la guía para rastrear tu envío.</span></td></tr>
+              <tr><td colspan="2" style="height:14px;">&nbsp;</td></tr>
+              <tr><td width="36" valign="top"><div style="width:32px; height:32px; border-radius:16px; border:1px solid #a3d2b1; color:#3f8b56; font-size:14px; line-height:32px; text-align:center; font-weight:700;">3</div></td><td style="font-size:30px; line-height:38px; color:#2f3b2f; font-weight:700;">Recibes en 24-48 horas<br><span style="font-size:15px; line-height:24px; color:#92a092; font-weight:400;">En ciudades principales, en el resto 2-3 días laborables.</span></td></tr>
+            </table>
+          </td></tr>
+
+          <tr><td style="padding:0 24px 24px; background:#f2f5f0;">
+            <div style="background:#dfe8e1; border-radius:12px; padding:18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+                <td style="font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#576557;"><strong style="font-size:17px; line-height:22px; color:#2f3b2f;">Seguimiento directo por WhatsApp</strong><br>¿Preguntas sobre tu pedido? Escríbenos con tu número de pedido.</td>
+                <td width="190" align="right" valign="middle"><a href="{{ params.data.contact_url }}" target="_blank" style="display:inline-block; background:#25c760; border-radius:22px; padding:11px 22px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:24px; font-weight:700; color:#ffffff; text-decoration:none;">Seguir pedido</a></td>
+              </tr></table>
+            </div>
+          </td></tr>
+
+          <tr><td>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#082914; border-collapse:collapse;">
+              <tr><td style="padding:34px 40px 24px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:22px; color:#7f987f;">Farmagro S.A. · RUC 0991054103001 · Guayaquil, Ecuador<br><a href="mailto:info@farmagro.com" style="color:#77c18c; text-decoration:none;">info@farmagro.com</a> · <a href="{{ params.data.contact_url }}" target="_blank" style="color:#77c18c; text-decoration:none;">0959212641</a></td></tr>
+              <tr><td style="padding:0 40px;"><div style="height:1px; line-height:1px; background:#21472d; font-size:1px;">&nbsp;</div></td></tr>
+              <tr><td style="padding:18px 40px 34px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#6f856f;"><a href="{{ params.data.shop_url }}" target="_blank" style="color:#6f856f; text-decoration:none;">Ver en navegador</a> &nbsp; · &nbsp; <a href="{{ params.data.shop_url }}/content/7-politica-de-envios" target="_blank" style="color:#6f856f; text-decoration:none;">Política de envíos</a> &nbsp; · &nbsp; <a href="{{ params.data.shop_url }}/content/6-devoluciones" target="_blank" style="color:#6f856f; text-decoration:none;">Devoluciones</a></td></tr>
+            </table>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </center>
+</body>
+</html>
